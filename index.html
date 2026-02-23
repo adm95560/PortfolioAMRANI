@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Amrani — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0D0F1A;
+  --paper: #F4F1EB;
+  --accent: #1A3CFF;
+  --accent2: #FF3C1A;
+  --muted: #6B6B7A;
+  --card: #ECEAE3;
+  --line: #D4D0C8;
+  --mono: 'DM Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --serif: 'Instrument Serif', serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--display); overflow-x: hidden; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9000; opacity: 0.4;
+}
+
+/* CURSOR */
+#cur {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+  transition: width 0.15s, height 0.15s, background 0.15s;
+  top: -20px; left: -20px;
+}
+#cur-ring {
+  position: fixed; width: 34px; height: 34px;
+  border: 1.5px solid var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  transition: width 0.1s, height 0.1s, border-color 0.15s;
+  top: -20px; left: -20px;
+}
+body.hovered #cur { width: 18px; height: 18px; background: var(--accent2); }
+body.hovered #cur-ring { width: 48px; height: 48px; border-color: var(--accent2); opacity: 0.7; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(244,241,235,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--mono); font-size: 0.74rem; text-decoration: none;
+  color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+.hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 8rem 4rem 5rem 3rem; }
+
+.available {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #22C55E; margin-bottom: 1rem;
+}
+.available-dot { width: 7px; height: 7px; background: #22C55E; border-radius: 50%; animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.4)} }
+
+.hero-tag {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.6rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+.hero-name {
+  font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 800; line-height: 0.92;
+  letter-spacing: -0.03em; margin-bottom: 0.2rem; animation: fadeUp 0.8s ease 0.4s both;
+}
+.hero-name .italic { font-family: var(--serif); font-weight: 400; font-style: italic; }
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem); color: var(--muted); font-weight: 400;
+  margin: 1.5rem 0 2.5rem; font-family: var(--mono);
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.8s both; }
+
+.btn {
+  padding: 0.85rem 2rem; font-family: var(--mono); font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border: none; transition: all 0.25s ease; display: inline-block;
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--accent); }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+.hero-right { background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(26,60,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(26,60,255,0.08) 1px, transparent 1px);
+  background-size: 50px 50px; animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { to { background-position: 50px 50px; } }
+
+.hero-circle {
+  position: absolute; width: 320px; height: 320px;
+  border: 1px solid rgba(26,60,255,0.25); border-radius: 50%;
+  animation: rotateCircle 30s linear infinite;
+}
+.hero-circle::after {
+  content: ''; position: absolute; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%; top: -5px; left: 50%; transform: translateX(-50%);
+}
+@keyframes rotateCircle { to { transform: rotate(360deg); } }
+
+.hero-right-content { padding: 4rem; z-index: 2; position: relative; width: 100%; }
+.hero-stat {
+  border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+  color: rgba(255,255,255,0.45); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.hero-stat:hover { color: rgba(255,255,255,0.9); }
+.hero-stat .num { font-size: 2.8rem; font-weight: 800; color: var(--paper); font-family: var(--display); letter-spacing: -0.03em; line-height: 1; transition: color 0.2s; }
+.hero-stat:hover .num { color: var(--accent); }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 3rem;
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.8rem;
+  animation: fadeUp 1s ease 1.5s both;
+}
+.scroll-line { width: 40px; height: 1px; background: var(--muted); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* SECTIONS */
+section { padding: 7rem 3rem; }
+.section-label {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--accent);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.7rem; margin-bottom: 3rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.section-title { font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.section-title .accent { color: var(--accent); }
+.section-title .serif { font-family: var(--serif); font-weight: 400; font-style: italic; }
+
+/* ABOUT */
+.about { background: var(--card); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: start; margin-top: 1rem; }
+.about-text p { font-size: 1rem; line-height: 1.85; color: var(--muted); margin-bottom: 1.2rem; }
+.about-text strong { color: var(--ink); }
+.about-interests { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.tag {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em;
+  padding: 0.4rem 0.9rem; border: 1px solid var(--line); color: var(--muted); transition: all 0.2s;
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); }
+.about-info { display: flex; flex-direction: column; }
+.info-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.78rem;
+}
+.info-row .label { color: var(--muted); }
+.info-row .value { color: var(--ink); font-weight: 500; }
+.info-row a { color: var(--accent); text-decoration: none; }
+.info-row a:hover { text-decoration: underline; }
+
+/* FORMATION */
+.education { background: var(--paper); }
+.edu-items { display: flex; flex-direction: column; margin-top: 1rem; }
+.edu-item { display: grid; grid-template-columns: 130px 1fr 150px; gap: 2rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.edu-year { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 0.3rem; }
+.edu-school { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.edu-degree { font-family: var(--mono); font-size: 0.77rem; color: var(--muted); line-height: 1.6; }
+.edu-badge { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; padding: 0.35rem 0.8rem; background: var(--ink); color: var(--paper); text-transform: uppercase; align-self: start; justify-self: end; }
+
+/* EXPERIENCE */
+.experience { background: var(--ink); color: var(--paper); }
+.experience .section-label { color: rgba(255,255,255,0.35); }
+.experience .section-label::after { background: rgba(255,255,255,0.1); }
+.experience .section-title { color: var(--paper); }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; margin-top: 1rem; background: rgba(255,255,255,0.07); }
+.exp-card { background: var(--ink); padding: 2.5rem; transition: background 0.25s; }
+.exp-card:hover { background: #161829; }
+.exp-period { font-family: var(--mono); font-size: 0.65rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.exp-role { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+.exp-company { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 1.2rem; }
+.exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.exp-points li { font-size: 0.84rem; line-height: 1.65; color: rgba(255,255,255,0.5); padding-left: 1.2rem; position: relative; }
+.exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+/* SKILLS */
+.skills { background: var(--paper); }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 1rem; }
+.skill-group-title { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-pill { font-family: var(--mono); font-size: 0.72rem; padding: 0.45rem 0.9rem; background: var(--card); color: var(--ink); letter-spacing: 0.03em; border: 1px solid transparent; transition: all 0.2s; }
+.skill-pill:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+.skill-pill.hl { background: var(--accent); color: white; }
+.skill-pill.hl:hover { background: var(--ink); }
+
+/* PROJECTS */
+.projects { background: var(--card); }
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+.proj-card { background: var(--paper); padding: 2rem; border: 1px solid var(--line); transition: all 0.3s ease; position: relative; overflow: hidden; }
+.proj-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--accent); transition: width 0.3s ease; }
+.proj-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.proj-card:hover::after { width: 100%; }
+.proj-num { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 1rem; }
+.proj-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.proj-tech { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 1rem; }
+.proj-desc { font-size: 0.84rem; line-height: 1.75; color: var(--muted); margin-bottom: 1.5rem; }
+.proj-link { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
+.proj-link:hover { color: var(--accent); }
+.proj-link::after { content: '↗'; }
+
+/* CONTACT */
+.contact { background: var(--ink); color: var(--paper); text-align: center; padding: 8rem 3rem; }
+.contact .section-label { justify-content: center; color: rgba(255,255,255,0.35); }
+.contact .section-label::before { content: ''; flex: 0 0 40px; height: 1px; background: rgba(255,255,255,0.15); }
+.contact .section-label::after { flex: 0 0 40px; background: rgba(255,255,255,0.15); }
+.contact .section-title { color: var(--paper); margin-bottom: 1rem; }
+.contact-sub { font-family: var(--mono); font-size: 0.82rem; color: rgba(255,255,255,0.35); margin-bottom: 3rem; }
+.contact-email { font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 700; color: var(--paper); text-decoration: none; display: inline-block; margin-bottom: 3rem; position: relative; }
+.contact-email::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left; }
+.contact-email:hover::after { transform: scaleX(1); }
+.contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+.contact-link { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; padding: 0.6rem 1.4rem; border: 1px solid rgba(255,255,255,0.15); transition: all 0.2s; }
+.contact-link:hover { color: var(--paper); border-color: rgba(255,255,255,0.5); }
+
+footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3rem; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.05em; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 55vh; }
+  .about-grid, .exp-grid, .proj-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .edu-item { grid-template-columns: 1fr; gap: 0.4rem; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  section { padding: 5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <div class="nav-logo">Adam Amrani / Portfolio 2026</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="available"><span class="available-dot"></span>Disponible pour alternance — Sept. 2026</div>
+    <div class="hero-tag">Ingénieur en formation · EFREI Paris</div>
+    <h1 class="hero-name">Adam<br><span class="italic">Amrani</span></h1>
+    <p class="hero-subtitle">Data &amp; Machine Learning<br>— Futur Ingénieur</p>
+    <div class="hero-cta">
+      <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-right-content">
+      <div class="hero-stat"><span>Langages maîtrisés</span><span class="num">6+</span></div>
+      <div class="hero-stat"><span>Projets réalisés</span><span class="num">04</span></div>
+      <div class="hero-stat"><span>Années de formation</span><span class="num">5</span></div>
+      <div class="hero-stat"><span>Rythme alternance</span><span class="num">3/2</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="scroll-line"></span>Défiler pour explorer</div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-label">01 — À propos</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-title">Passionné par la<br><span class="serif accent">donnée</span> &amp; l'IA</div>
+      <p>Étudiant en <strong>deuxième année de classe préparatoire intégrée</strong>, je suis à la recherche d'une alternance data et machine learning à partir de <strong>septembre 2026</strong>, selon un rythme de 3 jours en entreprise et 2 jours à l'école, dans le cadre d'un contrat d'une durée de trois ans.</p>
+      <p>La <strong>data et l'intelligence artificielle</strong> sont au cœur de mes centres d'intérêt : j'aime explorer comment les modèles apprennent, comment les données racontent des histoires, et comment transformer tout cela en solutions concrètes et utiles. Chaque projet est pour moi une occasion de creuser plus loin, d'expérimenter et de progresser.</p>
+      <div class="about-interests">
+        <span class="tag">Football (13 ans)</span>
+        <span class="tag">Karaté (3 ans)</span>
+        <span class="tag">Judo (2 ans)</span>
+        <span class="tag">Voyages</span>
+        <span class="tag">Action Humanitaire</span>
+        <span class="tag">Permis B</span>
+      </div>
+    </div>
+    <div class="about-info reveal d2">
+      <div class="info-row"><span class="label">Email</span><a class="value" href="mailto:adam.amrani@efrei.net">adam.amrani@efrei.net</a></div>
+      <div class="info-row"><span class="label">Téléphone</span><span class="value">06.03.62.09.99</span></div>
+      <div class="info-row"><span class="label">Localisation</span><span class="value">Paris, 75015</span></div>
+      <div class="info-row"><span class="label">École</span><span class="value">EFREI Paris Panthéon-Assas</span></div>
+      <div class="info-row"><span class="label">Diplôme visé</span><span class="value">Diplôme Ingénieur 2029</span></div>
+      <div class="info-row"><span class="label">Français</span><span class="value">Natif</span></div>
+      <div class="info-row"><span class="label">Anglais</span><span class="value">B2</span></div>
+      <div class="info-row"><span class="label">Espagnol</span><span class="value">B1</span></div>
+      <div class="info-row"><span class="label">LinkedIn</span><a class="value" href="https://linkedin.com/in/adam-amrani" target="_blank">linkedin.com/in/adam-amrani</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="formation">
+  <div class="section-label">02 — Formation</div>
+  <div class="section-title reveal">Mon <span class="serif accent">parcours</span><br>académique</div>
+  <div class="edu-items">
+    <div class="edu-item reveal">
+      <div class="edu-year">2025 – 2029</div>
+      <div><div class="edu-school">EFREI Paris Panthéon-Assas</div><div class="edu-degree">Diplôme Ingénieur (en cours)<br>2ème année de classe préparatoire scientifique intégrée</div></div>
+      <div class="edu-badge">En cours</div>
+    </div>
+    <div class="edu-item reveal d1">
+      <div class="edu-year">2024 – 2025</div>
+      <div><div class="edu-school">CY TECH Cergy</div><div class="edu-degree">Première année de classe préparatoire scientifique intégrée</div></div>
+      <div class="edu-badge">Validé</div>
+    </div>
+    <div class="edu-item reveal d2">
+      <div class="edu-year">2021 – 2024</div>
+      <div><div class="edu-school">Lycée Georges-Sand, Domont</div><div class="edu-degree">Baccalauréat Général — Mention Assez Bien<br>Spécialités : Mathématiques, Physique-Chimie, NSI</div></div>
+      <div class="edu-badge">Mention AB</div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="section-label">03 — Expériences</div>
+  <div class="section-title reveal">Ce que<br>j'ai <span class="serif" style="color:#7B9FFF">accompli</span></div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-period">Déc. 2024 – Jan. 2025</div>
+      <div class="exp-role">Vendeur produits Techniques</div>
+      <div class="exp-company">FNAC — Paris Beaugrenelle</div>
+      <ul class="exp-points">
+        <li>Diagnostics de premier niveau et orientation clients vers les solutions adaptées</li>
+        <li>Vente de services FNAC (extensions de garantie, assurances) avec atteinte d'objectifs</li>
+        <li>Développement des compétences relationnelles et analyse des besoins clients</li>
+      </ul>
+    </div>
+    <div class="exp-card reveal d1">
+      <div class="exp-period">2024 – 2025</div>
+      <div class="exp-role">Projet Environnemental</div>
+      <div class="exp-company">CY TECH — Cergy</div>
+      <ul class="exp-points">
+        <li>Conception d'une solution autour du chauffage durable pour une agglomération</li>
+        <li>Création d'une maquette et support de présentation devant un tuteur</li>
+        <li>Gestion de projet : planification, répartition des rôles, respect des délais</li>
+      </ul>
+    </div>
+    <div class="exp-card reveal d2">
+      <div class="exp-period">Juillet 2023</div>
+      <div class="exp-role">Diagnostiqueur Immobilier</div>
+      <div class="exp-company">AREDIA — Paris</div>
+      <ul class="exp-points">
+        <li>Suivi d'interventions, utilisation de logiciels métier, réalisation de diagnostics</li>
+        <li>Relevé et diagnostic de biens immobiliers selon la réglementation en vigueur</li>
+        <li>Rédaction de rapports d'expertises détaillés</li>
+      </ul>
+    </div>
+    <div class="exp-card reveal d3">
+      <div class="exp-period">En continu</div>
+      <div class="exp-role">Bénévolat Humanitaire</div>
+      <div class="exp-company">Opération Grand Froid</div>
+      <ul class="exp-points">
+        <li>Aide aux personnes sans-abri lors de vagues de froid</li>
+        <li>Engagement citoyen et solidaire</li>
+        <li>Travail en équipe dans des conditions difficiles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="competences">
+  <div class="section-label">04 — Compétences</div>
+  <div class="section-title reveal">Stack<br><span class="serif accent">technique</span></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Langages</div>
+      <div class="skill-pills">
+        <span class="skill-pill hl">Python</span><span class="skill-pill">C</span><span class="skill-pill">C#</span><span class="skill-pill">Java</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d1">
+      <div class="skill-group-title">Web &amp; Data</div>
+      <div class="skill-pills">
+        <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill hl">SQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">NoSQL</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d2">
+      <div class="skill-group-title">Outils &amp; Systèmes</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Linux</span><span class="skill-pill">GitHub</span><span class="skill-pill">Cisco Packet Tracer</span><span class="skill-pill">Wireshark</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d1">
+      <div class="skill-group-title">Certifications</div>
+      <div class="skill-pills">
+        <span class="skill-pill hl">Cisco Netacad</span><span class="skill-pill">SecNumAcadémie (ANSSI)</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d2">
+      <div class="skill-group-title">Langues</div>
+      <div class="skill-pills">
+        <span class="skill-pill hl">Français (Natif)</span><span class="skill-pill">Anglais (B2)</span><span class="skill-pill">Espagnol (B1)</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d3">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Travail en équipe</span><span class="skill-pill">Autonomie</span><span class="skill-pill">Rigueur</span><span class="skill-pill">Curiosité</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projets">
+  <div class="section-label">05 — Projets</div>
+  <div class="section-title reveal">Réalisations<br>&amp; <span class="serif accent">créations</span></div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">Projet 01</div>
+      <div class="proj-title">CyberCare</div>
+      <div class="proj-tech">Cybersécurité · Systèmes d'information hospitaliers</div>
+      <p class="proj-desc">Kit de cybersécurité dédié aux hôpitaux. Conception et développement d'une maquette et d'un prototype pour améliorer la sécurité des systèmes d'information face aux cyberattaques croissantes.</p>
+    </div>
+    <div class="proj-card reveal d1">
+      <div class="proj-num">Projet 02</div>
+      <div class="proj-title">Modélisation Graphes de Markov</div>
+      <div class="proj-tech">Python · Mathématiques · Algorithmique</div>
+      <p class="proj-desc">Étude des graphes et des chaînes de Markov avec implémentation algorithmique complète. Application à des problématiques concrètes issues des mathématiques discrètes.</p>
+      <a href="https://github.com/AliRzM2030/Graphique-de-Markov" target="_blank" class="proj-link">Voir sur GitHub</a>
+    </div>
+    <div class="proj-card reveal d2">
+      <div class="proj-num">Projet 03</div>
+      <div class="proj-title">CardYard — Jeu de cartes en C</div>
+      <div class="proj-tech">C · Logique de jeu · Interaction utilisateur</div>
+      <p class="proj-desc">Conception d'un jeu de cartes inspiré de Skyjo en langage C, intégrant la gestion complète des règles, la logique de jeu et les interactions utilisateur en console.</p>
+      <a href="https://github.com/adm95560/Card_Yard/tree/main.c" target="_blank" class="proj-link">Voir sur GitHub</a>
+    </div>
+    <div class="proj-card reveal d3">
+      <div class="proj-num">Projet 04</div>
+      <div class="proj-title">Sites Web Personnels</div>
+      <div class="proj-tech">HTML · CSS · Développement autodidacte</div>
+      <p class="proj-desc">Conception et développement de sites web en autodidacte. Apprentissage autonome des technologies web et mise en pratique sur des projets personnels variés.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label">06 — Contact</div>
+  <div class="section-title">Travaillons<br><span class="serif" style="color:#7B9FFF">ensemble</span></div>
+  <p class="contact-sub">Disponible pour une alternance Data &amp; Machine Learning · 3 ans · Sept. 2026</p>
+  <a href="mailto:adam.amrani@efrei.net" class="contact-email">adam.amrani@efrei.net</a>
+  <div class="contact-links">
+    <a href="https://linkedin.com/in/adam-amrani" target="_blank" class="contact-link">LinkedIn</a>
+    <a href="https://github.com/adm95560" target="_blank" class="contact-link">GitHub</a>
+    <a href="tel:0603620999" class="contact-link">06 03 62 09 99</a>
+  </div>
+</section>
+
+<footer>
+  <span>Adam Amrani · Portfolio 2026</span>
+  <span>EFREI Paris Panthéon-Assas · Paris 75015</span>
+</footer>
+
+<script>
+// CURSOR — position mise à jour directement sur mousemove + ring en RAF
+var cur = document.getElementById('cur');
+var ring = document.getElementById('cur-ring');
+var mx = -100, my = -100, rx = -100, ry = -100;
+
+document.addEventListener('mousemove', function(e) {
+  mx = e.clientX;
+  my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top  = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.13;
+  ry += (my - ry) * 0.13;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+var hoverEls = document.querySelectorAll('a, button, .tag, .skill-pill, .proj-card, .exp-card, .hero-stat, .btn');
+hoverEls.forEach(function(el) {
+  el.addEventListener('mouseenter', function() { document.body.classList.add('hovered'); });
+  el.addEventListener('mouseleave', function() { document.body.classList.remove('hovered'); });
+});
+
+// SCROLL REVEAL
+var revealEls = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(function(el) { observer.observe(el); });
+
+// ACTIVE NAV
+var navSections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', function() {
+  var y = window.scrollY + 120;
+  navSections.forEach(function(s) {
+    var a = document.querySelector('nav a[href="#' + s.id + '"]');
+    if (!a) return;
+    if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) {
+      document.querySelectorAll('nav a').forEach(function(x) { x.style.color = ''; });
+      a.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+</body>
+</html>
