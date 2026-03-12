@@ -194,6 +194,7 @@ section { padding: 7rem 3rem; }
 .edu-school { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
 .edu-degree { font-family: var(--mono); font-size: 0.77rem; color: var(--muted); line-height: 1.6; }
 .edu-badge { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; padding: 0.35rem 0.8rem; background: var(--ink); color: var(--paper); text-transform: uppercase; align-self: start; justify-self: end; }
+.edu-badge.active { background: var(--accent); }
 
 /* EXPERIENCE */
 .experience { background: var(--ink); color: var(--paper); }
@@ -209,6 +210,12 @@ section { padding: 7rem 3rem; }
 .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
 .exp-points li { font-size: 0.84rem; line-height: 1.65; color: rgba(255,255,255,0.5); padding-left: 1.2rem; position: relative; }
 .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+.exp-badge-current {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #22C55E; margin-bottom: 1.2rem;
+}
+.exp-badge-current-dot { width: 6px; height: 6px; background: #22C55E; border-radius: 50%; animation: pulse 2s ease infinite; }
 
 /* SKILLS */
 .skills { background: var(--paper); }
@@ -286,12 +293,13 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
   </ul>
 </nav>
 
+<!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-left">
     <div class="available"><span class="available-dot"></span>Disponible pour alternance — Sept. 2026</div>
     <div class="hero-tag">Ingénieur en formation · EFREI Paris</div>
     <h1 class="hero-name">Adam<br><span class="italic">Amrani</span></h1>
-    <p class="hero-subtitle">Data &amp; Machine Learning<br>— Futur Ingénieur</p>
+    <p class="hero-subtitle">Big Data &amp; Machine Learning<br>— Futur Ingénieur</p>
     <div class="hero-cta">
       <a href="#projets" class="btn btn-primary">Voir mes projets</a>
       <a href="#contact" class="btn btn-outline">Me contacter</a>
@@ -302,20 +310,20 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
     <div class="hero-circle"></div>
     <div class="hero-right-content">
       <div class="hero-stat"><span>Langages maîtrisés</span><span class="num">6+</span></div>
-      <div class="hero-stat"><span>Projets réalisés</span><span class="num">04</span></div>
-      <div class="hero-stat"><span>Années de formation</span><span class="num">5</span></div>
+      <div class="hero-stat"><span>Projets réalisés</span><span class="num">05</span></div>
       <div class="hero-stat"><span>Rythme alternance</span><span class="num">3/2</span></div>
     </div>
   </div>
   <div class="scroll-hint"><span class="scroll-line"></span>Défiler pour explorer</div>
 </section>
 
+<!-- À PROPOS -->
 <section class="about" id="about">
   <div class="section-label">01 — À propos</div>
   <div class="about-grid">
     <div class="about-text reveal">
       <div class="section-title">Passionné par la<br><span class="serif accent">donnée</span> &amp; l'IA</div>
-      <p>Étudiant en <strong>deuxième année de classe préparatoire intégrée</strong>, je suis à la recherche d'une alternance data et machine learning à partir de <strong>septembre 2026</strong>, selon un rythme de 3 jours en entreprise et 2 jours à l'école, dans le cadre d'un contrat d'une durée de trois ans.</p>
+      <p>Étudiant en <strong>deuxième année de classe préparatoire intégrée</strong> à l'EFREI Paris, je suis à la recherche d'une alternance en <strong>Big Data et Machine Learning</strong> à partir de <strong>septembre 2026</strong>, selon un rythme de 3 jours en entreprise et 2 jours à l'école, dans le cadre d'un cycle ingénieur de trois ans.</p>
       <p>La <strong>data et l'intelligence artificielle</strong> sont au cœur de mes centres d'intérêt : j'aime explorer comment les modèles apprennent, comment les données racontent des histoires, et comment transformer tout cela en solutions concrètes et utiles. Chaque projet est pour moi une occasion de creuser plus loin, d'expérimenter et de progresser.</p>
       <div class="about-interests">
         <span class="tag">Football (13 ans)</span>
@@ -332,43 +340,78 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
       <div class="info-row"><span class="label">Localisation</span><span class="value">Paris, 75015</span></div>
       <div class="info-row"><span class="label">École</span><span class="value">EFREI Paris Panthéon-Assas</span></div>
       <div class="info-row"><span class="label">Diplôme visé</span><span class="value">Diplôme Ingénieur 2029</span></div>
+      <div class="info-row"><span class="label">Spécialité</span><span class="value">Big Data &amp; Machine Learning</span></div>
       <div class="info-row"><span class="label">Français</span><span class="value">Natif</span></div>
       <div class="info-row"><span class="label">Anglais</span><span class="value">B2</span></div>
       <div class="info-row"><span class="label">Espagnol</span><span class="value">B1</span></div>
       <div class="info-row"><span class="label">LinkedIn</span><a class="value" href="https://linkedin.com/in/adam-amrani" target="_blank">linkedin.com/in/adam-amrani</a></div>
+      <div class="info-row"><span class="label">Portfolio</span><a class="value" href="https://adm95560.github.io/PortfolioAMRANI/" target="_blank">GitHub Pages</a></div>
     </div>
   </div>
 </section>
 
+<!-- FORMATION -->
 <section class="education" id="formation">
   <div class="section-label">02 — Formation</div>
   <div class="section-title reveal">Mon <span class="serif accent">parcours</span><br>académique</div>
   <div class="edu-items">
     <div class="edu-item reveal">
-      <div class="edu-year">2025 – 2029</div>
-      <div><div class="edu-school">EFREI Paris Panthéon-Assas</div><div class="edu-degree">Diplôme Ingénieur (en cours)<br>2ème année de classe préparatoire scientifique intégrée</div></div>
-      <div class="edu-badge">En cours</div>
+      <div class="edu-year">2026 – 2029</div>
+      <div>
+        <div class="edu-school">EFREI Paris Panthéon-Assas</div>
+        <div class="edu-degree">Cycle Ingénieur — Big Data &amp; Machine Learning</div>
+      </div>
+      <div class="edu-badge active">À venir</div>
     </div>
     <div class="edu-item reveal d1">
-      <div class="edu-year">2024 – 2025</div>
-      <div><div class="edu-school">CY TECH Cergy</div><div class="edu-degree">Première année de classe préparatoire scientifique intégrée</div></div>
-      <div class="edu-badge">Validé</div>
+      <div class="edu-year">2025 – 2026</div>
+      <div>
+        <div class="edu-school">EFREI Paris Panthéon-Assas</div>
+        <div class="edu-degree">Deuxième année de classe préparatoire scientifique intégrée</div>
+      </div>
+      <div class="edu-badge active">En cours</div>
     </div>
     <div class="edu-item reveal d2">
+      <div class="edu-year">2024 – 2025</div>
+      <div>
+        <div class="edu-school">CY TECH Cergy</div>
+        <div class="edu-degree">Première année de classe préparatoire scientifique intégrée</div>
+      </div>
+      <div class="edu-badge">Validé</div>
+    </div>
+    <div class="edu-item reveal d3">
       <div class="edu-year">2021 – 2024</div>
-      <div><div class="edu-school">Lycée Georges-Sand, Domont</div><div class="edu-degree">Baccalauréat Général — Mention Assez Bien<br>Spécialités : Mathématiques, Physique-Chimie, NSI</div></div>
+      <div>
+        <div class="edu-school">Lycée Georges-Sand, Domont</div>
+        <div class="edu-degree">Baccalauréat Général — Mention Assez Bien<br>Spécialités : Mathématiques, Physique-Chimie, NSI</div>
+      </div>
       <div class="edu-badge">Mention AB</div>
     </div>
   </div>
 </section>
 
+<!-- EXPÉRIENCES -->
 <section class="experience" id="experience">
   <div class="section-label">03 — Expériences</div>
   <div class="section-title reveal">Ce que<br>j'ai <span class="serif" style="color:#7B9FFF">accompli</span></div>
   <div class="exp-grid">
+
+    <!-- SEPEFREI — nouveau, mis en avant -->
     <div class="exp-card reveal">
+      <div class="exp-badge-current"><span class="exp-badge-current-dot"></span>Poste actuel</div>
+      <div class="exp-role">Chargé de Communication</div>
+      <div class="exp-company"><a href="https://sepefrei.fr/" target="_blank" style="color:var(--accent);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">SEPEFREI — Junior-Entreprise EFREI · Paris ↗</a></div>
+      <div class="exp-period">2025 – Présent</div>
+      <ul class="exp-points">
+        <li>Élaboration et pilotage de la stratégie de communication (réseaux sociaux, campagnes digitales, visibilité campus)</li>
+        <li>Création de contenus impactants (posts, visuels, newsletters) renforçant l'image de marque et l'engagement</li>
+        <li>Coordination d'équipe et gestion de projets avec organisation, créativité et sens relationnel</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal d1">
       <div class="exp-period">Déc. 2024 – Jan. 2025</div>
-      <div class="exp-role">Vendeur produits Techniques</div>
+      <div class="exp-role">Vendeur Produits Techniques</div>
       <div class="exp-company">FNAC — Paris Beaugrenelle</div>
       <ul class="exp-points">
         <li>Diagnostics de premier niveau et orientation clients vers les solutions adaptées</li>
@@ -376,16 +419,7 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
         <li>Développement des compétences relationnelles et analyse des besoins clients</li>
       </ul>
     </div>
-    <div class="exp-card reveal d1">
-      <div class="exp-period">2024 – 2025</div>
-      <div class="exp-role">Projet Environnemental</div>
-      <div class="exp-company">CY TECH — Cergy</div>
-      <ul class="exp-points">
-        <li>Conception d'une solution autour du chauffage durable pour une agglomération</li>
-        <li>Création d'une maquette et support de présentation devant un tuteur</li>
-        <li>Gestion de projet : planification, répartition des rôles, respect des délais</li>
-      </ul>
-    </div>
+
     <div class="exp-card reveal d2">
       <div class="exp-period">Juillet 2023</div>
       <div class="exp-role">Diagnostiqueur Immobilier</div>
@@ -396,6 +430,7 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
         <li>Rédaction de rapports d'expertises détaillés</li>
       </ul>
     </div>
+
     <div class="exp-card reveal d3">
       <div class="exp-period">En continu</div>
       <div class="exp-role">Bénévolat Humanitaire</div>
@@ -406,9 +441,11 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
         <li>Travail en équipe dans des conditions difficiles</li>
       </ul>
     </div>
+
   </div>
 </section>
 
+<!-- COMPÉTENCES -->
 <section class="skills" id="competences">
   <div class="section-label">04 — Compétences</div>
   <div class="section-title reveal">Stack<br><span class="serif accent">technique</span></div>
@@ -416,83 +453,110 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
     <div class="skill-group reveal">
       <div class="skill-group-title">Langages</div>
       <div class="skill-pills">
-        <span class="skill-pill hl">Python</span><span class="skill-pill">C</span><span class="skill-pill">C#</span><span class="skill-pill">Java</span>
+        <span class="skill-pill hl">Python</span>
+        <span class="skill-pill">C</span>
+        <span class="skill-pill">C#</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">Javascript</span>
+        <span class="skill-pill">Matlab</span>
       </div>
     </div>
     <div class="skill-group reveal d1">
-      <div class="skill-group-title">Web &amp; Data</div>
+      <div class="skill-group-title">Data &amp; Bases de données</div>
       <div class="skill-pills">
-        <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill hl">SQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">NoSQL</span>
+        <span class="skill-pill hl">SQL</span>
+        <span class="skill-pill">SQL Server</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">NoSQL</span>
+        <span class="skill-pill hl">Dataiku</span>
       </div>
     </div>
     <div class="skill-group reveal d2">
-      <div class="skill-group-title">Outils &amp; Systèmes</div>
+      <div class="skill-group-title">Web &amp; Systèmes</div>
       <div class="skill-pills">
-        <span class="skill-pill">Linux</span><span class="skill-pill">GitHub</span><span class="skill-pill">Cisco Packet Tracer</span><span class="skill-pill">Wireshark</span>
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+        <span class="skill-pill">Linux</span>
+        <span class="skill-pill">GitHub</span>
       </div>
     </div>
     <div class="skill-group reveal d1">
+      <div class="skill-group-title">Réseaux &amp; Sécurité</div>
+      <div class="skill-pills">
+        <span class="skill-pill hl">Cisco</span>
+        <span class="skill-pill">Wireshark</span>
+      </div>
+    </div>
+    <div class="skill-group reveal d2">
       <div class="skill-group-title">Certifications</div>
       <div class="skill-pills">
-        <span class="skill-pill hl">Cisco Netacad</span><span class="skill-pill">SecNumAcadémie (ANSSI)</span>
-      </div>
-    </div>
-    <div class="skill-group reveal d2">
-      <div class="skill-group-title">Langues</div>
-      <div class="skill-pills">
-        <span class="skill-pill hl">Français (Natif)</span><span class="skill-pill">Anglais (B2)</span><span class="skill-pill">Espagnol (B1)</span>
+        <span class="skill-pill hl">Cisco Cybersecurity</span>
+        <span class="skill-pill">SecNumAcadémie (ANSSI)</span>
+        <span class="skill-pill">Projet Voltaire</span>
+        <span class="skill-pill">PIX</span>
       </div>
     </div>
     <div class="skill-group reveal d3">
-      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-group-title">Langues</div>
       <div class="skill-pills">
-        <span class="skill-pill">Travail en équipe</span><span class="skill-pill">Autonomie</span><span class="skill-pill">Rigueur</span><span class="skill-pill">Curiosité</span>
+        <span class="skill-pill hl">Français (Natif)</span>
+        <span class="skill-pill">Anglais (B2)</span>
+        <span class="skill-pill">Espagnol (B1)</span>
       </div>
     </div>
   </div>
 </section>
 
+<!-- PROJETS -->
 <section class="projects" id="projets">
   <div class="section-label">05 — Projets</div>
   <div class="section-title reveal">Réalisations<br>&amp; <span class="serif accent">créations</span></div>
   <div class="proj-grid">
+
+    <!-- ElevenStat — nouveau projet -->
     <div class="proj-card reveal">
-      <div class="proj-num">Projet 01</div>
+      <div class="proj-num">Projet 01 · Janvier 2026</div>
+      <div class="proj-title">ElevenStat</div>
+      <div class="proj-tech">SQL · Base de données relationnelle · Analyse sportive</div>
+      <p class="proj-desc">Système de gestion et d'analyse de données sportives. Développement d'une base de données relationnelle en SQL permettant de structurer et analyser les données d'un championnat de football : performances, résultats, classements.</p>
+    </div>
+
+    <div class="proj-card reveal d1">
+      <div class="proj-num">Projet 02 · Octobre 2025</div>
       <div class="proj-title">CyberCare</div>
       <div class="proj-tech">Cybersécurité · Systèmes d'information hospitaliers</div>
       <p class="proj-desc">Kit de cybersécurité dédié aux hôpitaux. Conception et développement d'une maquette et d'un prototype pour améliorer la sécurité des systèmes d'information face aux cyberattaques croissantes.</p>
     </div>
-    <div class="proj-card reveal d1">
-      <div class="proj-num">Projet 02</div>
+
+    <div class="proj-card reveal d2">
+      <div class="proj-num">Projet 03 · Novembre 2025</div>
       <div class="proj-title">Modélisation Graphes de Markov</div>
       <div class="proj-tech">Python · Mathématiques · Algorithmique</div>
       <p class="proj-desc">Étude des graphes et des chaînes de Markov avec implémentation algorithmique complète. Application à des problématiques concrètes issues des mathématiques discrètes.</p>
       <a href="https://github.com/AliRzM2030/Graphique-de-Markov" target="_blank" class="proj-link">Voir sur GitHub</a>
     </div>
-    <div class="proj-card reveal d2">
-      <div class="proj-num">Projet 03</div>
+
+    <div class="proj-card reveal d3">
+      <div class="proj-num">Projet 04 · Mai 2025</div>
       <div class="proj-title">CardYard — Jeu de cartes en C</div>
       <div class="proj-tech">C · Logique de jeu · Interaction utilisateur</div>
       <p class="proj-desc">Conception d'un jeu de cartes inspiré de Skyjo en langage C, intégrant la gestion complète des règles, la logique de jeu et les interactions utilisateur en console.</p>
       <a href="https://github.com/adm95560/Card_Yard/tree/main.c" target="_blank" class="proj-link">Voir sur GitHub</a>
     </div>
-    <div class="proj-card reveal d3">
-      <div class="proj-num">Projet 04</div>
-      <div class="proj-title">Sites Web Personnels</div>
-      <div class="proj-tech">HTML · CSS · Développement autodidacte</div>
-      <p class="proj-desc">Conception et développement de sites web en autodidacte. Apprentissage autonome des technologies web et mise en pratique sur des projets personnels variés.</p>
-    </div>
+
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-label">06 — Contact</div>
   <div class="section-title">Travaillons<br><span class="serif" style="color:#7B9FFF">ensemble</span></div>
-  <p class="contact-sub">Disponible pour une alternance Data &amp; Machine Learning · 3 ans · Sept. 2026</p>
+  <p class="contact-sub">Disponible pour une alternance Big Data &amp; Machine Learning · 3 ans · Sept. 2026</p>
   <a href="mailto:adam.amrani@efrei.net" class="contact-email">adam.amrani@efrei.net</a>
   <div class="contact-links">
     <a href="https://linkedin.com/in/adam-amrani" target="_blank" class="contact-link">LinkedIn</a>
     <a href="https://github.com/adm95560" target="_blank" class="contact-link">GitHub</a>
+    <a href="https://adm95560.github.io/PortfolioAMRANI/" target="_blank" class="contact-link">Portfolio</a>
     <a href="tel:0603620999" class="contact-link">06 03 62 09 99</a>
   </div>
 </section>
@@ -503,7 +567,7 @@ footer { background: #080911; color: rgba(255,255,255,0.18); padding: 1.5rem 3re
 </footer>
 
 <script>
-// CURSOR — position mise à jour directement sur mousemove + ring en RAF
+// CURSOR
 var cur = document.getElementById('cur');
 var ring = document.getElementById('cur-ring');
 var mx = -100, my = -100, rx = -100, ry = -100;
