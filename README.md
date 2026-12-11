@@ -1,15 +1,21 @@
-# 🌐 Portfolio – Adam Amrani
+# Portfolio — Adam Amrani
 
-Mon portfolio personnel : parcours, compétences, projets et contact.
+Portfolio personnel : étudiant ingénieur **Big Data & Machine Learning** à l'EFREI Paris, en recherche d'une **alternance Data / ML de 24 mois dès septembre 2027**.
 
-🔗 **En ligne : [adm95560.github.io/PortfolioAMRANI](https://adm95560.github.io/PortfolioAMRANI/)**
+🔗 **Site en ligne : https://adm95560.github.io/PortfolioAMRANI/**
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222?style=flat&logo=githubpages&logoColor=white)
+## Contenu du dépôt
 
-## Sections
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Le site complet (HTML, CSS et JavaScript dans un seul fichier, images intégrées) |
+| `CV_Adam_Amrani.pdf` | Le CV, téléchargeable et consultable depuis le site |
+| `.nojekyll` | Indique à GitHub Pages de servir les fichiers tels quels |
 
-À propos · Formation · Compétences · Expériences · Projets · Contact
+## Mettre à jour le CV
 
-## Technique
+Remplacer `CV_Adam_Amrani.pdf` par la nouvelle version **en gardant exactement le même nom** (majuscules comprises). Les boutons du site pointent vers ce fichier.
 
-Site statique en une seule page (`index.html`), sans framework, hébergé sur GitHub Pages.
+## Publication
+
+Le site est publié avec GitHub Pages : *Settings → Pages → Deploy from a branch → `main` / `(root)`*.
